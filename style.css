@@ -44,6 +44,9 @@ header {
   padding: 0.625rem 1.25rem; 
   font-size: 0.875rem;
 }
+.demo {
+  padding-top: 0.725rem; 
+}
 .btn-lime {
 	background-color: #E1E784;
 	color: #444444;
