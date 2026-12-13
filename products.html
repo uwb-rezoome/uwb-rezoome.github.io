@@ -29,10 +29,8 @@
   <main class="about">
     <h1>Products</h1>
     <section class="mission-card">
-      <h2 style="text-align: center;">Subscribe for product updates</h2>
-      <div>
-        <a href="mailto:uwb-rezoome@notarealemail.com?subject=Subscribe%20for%20Product%20Updates&body=I'd%20like%20to%20receive%20product%20updates%20for%20Rezoome." class="btn-lime" style="padding:1.25em 2rem; font-size:1rem">Subscribe</a>
-      </div>
+      <h2 style="text-align: center;">Subscribe for product release updates</h2>
+      <button id="open-subscribe-popup" class="btn-lime" style="padding:1.25em 2rem; font-size:1rem; cursor:pointer;">Subscribe</button>
     </section>
     <section class="mission-card core-values">
         <h2>Resume Tools</h2>
@@ -74,6 +72,27 @@
         they want.</p>
     </section>
 </main>
+<div id="subscribe-popup" class="popup-overlay" aria-hidden="true">
+  <div class="popup-box" role="dialog" aria-labelledby="popup-title">
+    <button id="close-subscribe-popup" class="popup-close" aria-label="Close popup">&times;</button>
+    
+    <form id="subscribe-form">
+      <h3 id="popup-title">Subscribe for Product Release Updates</h3>
+      <input 
+        type="email" 
+        id="subscriber-email" 
+        placeholder="Enter email" 
+        required 
+        aria-label="Enter email"
+      />
+      <button type="submit" class="btn-lime" style="width: 100%; padding: 0.85em 1.5rem; font-size: 1rem; cursor: pointer;">Send</button>
+    </form>
+
+    <div id="subscribe-success" style="display: none; text-align: center; padding: 1rem 0;">
+      <p style="font-weight: 600; font-size: 1.1rem; margin: 0;">Successfully subscribed for future updates</p>
+    </div>
+  </div>
+</div>
 <footer>
     <div class="footer-section">
       <h3>Company</h3>
@@ -99,5 +118,45 @@
       <a href="#privacy">Privacy Policy</a>
     </div>
   </footer>
+  <script>
+  const popup = document.getElementById("subscribe-popup");
+  const openBtn = document.getElementById("open-subscribe-popup");
+  const closeBtn = document.getElementById("close-subscribe-popup");
+  const form = document.getElementById("subscribe-form");
+  const emailInput = document.getElementById("subscriber-email");
+  const successMsg = document.getElementById("subscribe-success");
+
+  function openPopup() {
+    form.reset();
+    form.style.display = "block";
+    successMsg.style.display = "none";
+
+    popup.classList.add("is-open");
+    popup.setAttribute("aria-hidden", "false");
+    emailInput.focus();
+  }
+
+  function closePopup() {
+    popup.classList.remove("is-open");
+    popup.setAttribute("aria-hidden", "true");
+  }
+
+  openBtn.addEventListener("click", openPopup);
+  closeBtn.addEventListener("click", closePopup);
+
+  popup.addEventListener("click", (e) => {
+    if (e.target === popup) closeModal();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && popup.classList.contains("is-open")) closePopup();
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    form.style.display = "none";
+    successMsg.style.display = "block";
+  });
+</script>
 </body>
 </html>
